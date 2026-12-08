@@ -22,7 +22,6 @@ export function ContactForm() {
       eventDate: String(formData.get("eventDate") ?? ""),
       eventLocation: String(formData.get("eventLocation") ?? ""),
       message: String(formData.get("message") ?? ""),
-      consent: formData.get("consent") === "on",
     };
 
     const subject = encodeURIComponent(`Demande de contact : ${payload.name} (${payload.eventType})`);
@@ -108,25 +107,18 @@ export function ContactForm() {
         required
       />
 
-      <label className="flex items-start gap-3 text-xs leading-5 text-muted cursor-pointer">
-        <input
-          type="checkbox"
-          name="consent"
-          required
-          className="mt-1 h-4 w-4 accent-[#d69a58]"
-        />
-        <span>
-          J&apos;accepte que mes données soient traitées pour répondre à ma demande de contact,
-          conformément à la{" "}
-          <Link
-            href="/mentions-legales#donnees-personnelles"
-            className="text-paper underline underline-offset-4"
-          >
-            politique de confidentialité
-          </Link>
-          . *
-        </span>
-      </label>
+      <p className="text-xs leading-5 text-muted">
+        ENE SOLUTIONS utilise ces informations pour répondre à votre demande et, si nécessaire,
+        préparer un devis. Le nom, l’adresse e-mail et le message sont obligatoires. Pour connaître
+        vos droits et les durées de conservation, consultez la{" "}
+        <Link
+          href="/mentions-legales#donnees-personnelles"
+          className="text-paper underline underline-offset-4"
+        >
+          politique de confidentialité
+        </Link>
+        .
+      </p>
 
       {status === "error" && errorMessage ? (
         <div className="space-y-3 border border-[#e57373]/40 bg-panel/40 p-4">

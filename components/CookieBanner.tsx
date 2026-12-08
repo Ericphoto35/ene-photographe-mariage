@@ -6,13 +6,22 @@ import { useEffect, useState } from "react";
 export const COOKIE_CONSENT_KEY = "cookie-consent";
 export const COOKIE_CONSENT_EVENT = "cookie-consent-changed";
 
-export function getCookieConsent(): string | null {
+type CookieChoice = "accepted" | "refused";
+const CONSENT_DURATION_MS = 183 * 24 * 60 * 60 * 1000;
+
+export function getCookieConsent(): CookieChoice | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem(COOKIE_CONSENT_KEY);
+  const stored = localStorage.getItem(COOKIE_CONSENT_KEY);
+  const [choice, expiresAt] = stored?.split(":") ?? [];
+  if ((choice === "accepted" || choice === "refused") && Number(expiresAt) > Date.now()) {
+    return choice;
+  }
+  return null;
 }
 
-function persistConsent(value: "accepted" | "refused") {
-  localStorage.setItem(COOKIE_CONSENT_KEY, value);
+function persistConsent(value: CookieChoice) {
+  const expiresAt = Date.now() + CONSENT_DURATION_MS;
+  localStorage.setItem(COOKIE_CONSENT_KEY, `${value}:${expiresAt}`);
   window.dispatchEvent(new CustomEvent(COOKIE_CONSENT_EVENT, { detail: value }));
 }
 
