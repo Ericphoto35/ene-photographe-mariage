@@ -186,7 +186,7 @@ export default function MentionsLegalesPage() {
                     formulaire de contact
                   </Link>{" "}
                   (nom, email, téléphone, détails de l&apos;événement, message) sont destinées
-                  exclusivement à ENE SOLUTIONS afin de répondre à votre demande et, le cas
+                  à ENE SOLUTIONS afin de répondre à votre demande et, le cas
                   échéant, d&apos;établir un devis.
                 </p>
                 <ul className="space-y-2 border-l border-white/15 pl-5">
@@ -195,8 +195,9 @@ export default function MentionsLegalesPage() {
                     (Éric Soret)
                   </li>
                   <li>
-                    <span className="text-paper">Base légale :</span> consentement (art. 6.1.a
-                    RGPD) et/ou mesures précontractuelles à votre demande (art. 6.1.b)
+                    <span className="text-paper">Bases légales :</span> mesures précontractuelles
+                    à votre demande pour étudier un projet ou préparer un devis (art. 6.1.b du RGPD)
+                    et intérêt légitime à répondre aux autres prises de contact (art. 6.1.f).
                   </li>
                   <li>
                     <span className="text-paper">Durée de conservation :</span> les données sont
@@ -204,8 +205,9 @@ export default function MentionsLegalesPage() {
                     ans à compter du dernier contact en l&apos;absence de relation commerciale
                   </li>
                   <li>
-                    <span className="text-paper">Destinataires :</span> le responsable du site
-                    uniquement ; aucun transfert commercial à des tiers
+                    <span className="text-paper">Destinataires :</span> ENE SOLUTIONS et les
+                    prestataires techniques qui assurent l’hébergement du site et l’acheminement
+                    des e-mails du formulaire.
                   </li>
                 </ul>
                 <p>
@@ -249,7 +251,8 @@ export default function MentionsLegalesPage() {
                   chargement de Google Maps sur la page contact (cookies tiers éventuels).
                 </p>
                 <p>
-                  Vous pouvez modifier votre choix à tout moment via le lien « Gérer les cookies »
+                  Votre choix est mémorisé dans le stockage local du navigateur pendant environ
+                  six mois. Vous pouvez le modifier à tout moment via le lien « Gérer les cookies »
                   situé dans le pied de page, ou en paramétrant votre navigateur.
                 </p>
               </div>

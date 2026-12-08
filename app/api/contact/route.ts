@@ -9,7 +9,6 @@ type ContactPayload = {
   eventLocation?: string;
   eventType?: string;
   message?: string;
-  consent?: boolean;
 };
 
 export async function POST(request: Request) {
@@ -23,15 +22,7 @@ export async function POST(request: Request) {
       eventLocation = "",
       eventType = "Mariage",
       message,
-      consent,
     } = body;
-
-    if (!consent) {
-      return NextResponse.json(
-        { message: "Le consentement au traitement des données est requis." },
-        { status: 400 },
-      );
-    }
 
     if (!name || !email || !message) {
       return NextResponse.json(
